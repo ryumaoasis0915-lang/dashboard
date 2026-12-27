@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>おかやま人材需給ギャップ ダッシュボード v5.2 / OLIVE</title>
+<title>おかやま人材需給ギャップ ダッシュボード v5.3 / OLIVE</title>
+<meta name="description" content="岡山県で人が足りない仕事はどこか、何をすれば埋まるかを、県・市町村・大学・企業が同じ数字で見るための試作ダッシュボード。実データのほか、推計・仮定・架空のサンプルを含みます（画面のタグで区別）。">
+<meta property="og:title" content="おかやま人材需給ギャップ ダッシュボード（OLIVE 試作）">
+<meta property="og:description" content="エッセンシャルワーカーの不足、企業のリスキリング需要、27市町村の2050年、若者の流れを1つの画面で。数字の種類（実データ・推計・仮定）はタグで区別しています。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f1c2b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1c2b'/%3E%3Crect x='12' y='34' width='10' height='18' rx='2' fill='%2333c88b'/%3E%3Crect x='27' y='22' width='10' height='30' rx='2' fill='%233ea6ff'/%3E%3Crect x='42' y='12' width='10' height='40' rx='2' fill='%23ff6b6f'/%3E%3C/svg%3E">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
   :root{
@@ -393,6 +399,40 @@
   .rksup tr.hl td{background:rgba(255,176,32,.06)}
   @media (max-width:1000px){ .rkpol,.rkchk,.rk3{grid-template-columns:1fr} .rkscore{position:static} .tl{max-height:none} }
   @media (max-width:560px){ .ntr{grid-template-columns:104px minmax(0,1fr)} .cmr{grid-template-columns:minmax(0,1fr) 84px} .cmr .strack{display:none} }
+  /* ----- v5.3 リスキリング需要（業種×スキル） ----- */
+  .hmwrap{overflow-x:auto;border:1px solid var(--line-soft);border-radius:var(--radius-sm);background:var(--bg2)}
+  .hm{display:grid;grid-template-columns:176px repeat(8,minmax(66px,1fr)) 132px;min-width:900px;gap:2px;padding:8px}
+  .hm>*{min-height:36px;display:flex;align-items:center;justify-content:center;font-size:11.5px;border-radius:4px;font-variant-numeric:tabular-nums;margin:0}
+  .hm button{border:0;font-family:inherit;cursor:pointer;color:inherit}
+  .hm .hh{font-size:11px;color:var(--muted);text-align:center;line-height:1.3;padding:4px 2px;background:transparent}
+  .hm .hr{flex-direction:column;align-items:flex-start;text-align:left;padding:2px 8px;font-size:12px;color:var(--text);background:var(--bg2);position:sticky;left:0;z-index:2;line-height:1.25}
+  .hm .hr small{font-size:10px;color:var(--muted)}
+  .hm .hh:hover,.hm .hr:hover{background:var(--panel2);color:var(--text)}
+  .hm .hh.on,.hm .hr.on{color:var(--warn);font-weight:700;background:var(--panel2)}
+  .hm .hc{font-weight:600;transition:transform .1s}
+  .hm .hc:hover{transform:scale(1.07);outline:1.5px solid #fff;z-index:1}
+  .hm .hc.on{outline:2.5px solid var(--warn);z-index:1}
+  .hm .hc.dim{opacity:.38}
+  .hm .ht{justify-content:flex-start;gap:6px;padding-left:8px;color:var(--muted)}
+  .hm .ht i{height:8px;border-radius:2px;background:#6c8296;display:block;flex:none;transition:width .4s}
+  .hm .hf{color:var(--text);font-weight:700;background:var(--panel2)}
+  .hm .hx{color:var(--muted2);font-size:10.5px;justify-content:flex-start;padding-left:8px}
+  .hmleg{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+  .hmleg i{display:block;width:90px;height:8px;border-radius:4px;background:linear-gradient(90deg,rgba(62,166,255,.06),rgba(62,166,255,1))}
+  .dsr{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 150px;gap:8px;align-items:center;font-size:12px;padding:5px 4px;border-radius:6px;cursor:pointer}
+  .dsr:hover{background:var(--panel3)}.dsr.on{background:var(--accent-soft);outline:1px solid var(--accent)}
+  .dsr .skt i{background:rgba(62,166,255,.85)}.dsr .skt u{background:#fff}
+  .dsr>span:last-child{text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}.dsr>span:last-child b{color:var(--text)}
+  .ddb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:10px}
+  .ddb .srow{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 62px;margin:5px 0}
+  @media (max-width:640px){ .ddb{grid-template-columns:1fr} .dsr{grid-template-columns:minmax(0,1fr) 130px}.dsr .skt{grid-column:1/-1;order:3} .hmleg{margin-left:0} #rkDK{grid-template-columns:repeat(2,minmax(0,1fr))!important} }
+  .ocr.oc5{grid-template-columns:176px minmax(0,1.25fr) minmax(0,1fr) 70px 108px}
+  @media (max-width:760px){ .ocr.oc5{grid-template-columns:1fr 1fr}.ocr.oc5>span:first-child{grid-column:1/-1;font-weight:700}.ocr.oc5.hd{display:none}.ocr.oc5>span.ocb{grid-column:1/-1}.ocr.oc5>span:nth-child(4){text-align:left!important}.ocr.oc5>span:nth-child(4)::before{content:"未充足 ";font-weight:400;color:var(--muted)} }
+  /* ----- v5.3 全体 ----- */
+  .kpi .l .tag{white-space:nowrap;display:inline-block;vertical-align:middle}
+  @media (max-width:640px){ .hm{grid-template-columns:118px repeat(8,minmax(62px,1fr)) 96px;min-width:740px} .hm .hr{font-size:11px;padding:2px 5px} .hm .ht i{display:none} }
+  .sitefoot{margin:26px 0 8px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--muted);line-height:1.8}
+  @media (max-width:560px){ header{padding:10px 14px} header h1{font-size:16px;line-height:1.4} header .sub{display:none} .legend-chips{flex-wrap:nowrap;overflow-x:auto;gap:6px;padding-bottom:2px;scrollbar-width:none} .legend-chips .lchip{flex:none;font-size:10.5px} .qcards{grid-template-columns:1fr} }
   /* ===== v5.2 学校・企業調査 ===== */
   .svsel{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;font-family:inherit;max-width:100%}
   .svt{width:100%;border-collapse:collapse;font-size:12.5px;min-width:620px}
@@ -616,7 +656,7 @@
   <div class="headrow">
     <div class="headleft">
       <button class="mobiletoggle" id="mobileToggle" aria-label="フィルタを開く">☰ フィルタ</button>
-      <h1>おかやま人材需給ギャップ ダッシュボード<span class="v">v5.2 / OLIVE</span><span class="upd">2026年12月23日 更新</span></h1>
+      <h1>おかやま人材需給ギャップ ダッシュボード<span class="v">v5.3 / OLIVE</span><span class="upd">2026年12月27日 更新</span></h1>
     </div>
     <div class="legend-chips">
       <span class="lchip real"><i></i>実データ</span>
@@ -643,7 +683,7 @@
   <main>
     <div class="tabs" role="tablist">
       <div class="tabrow"><span class="sublab">問いから見る</span>
-        <div class="tab top active" data-tab="home" role="tab" tabindex="0">ホーム<small>5つの問い</small></div>
+        <div class="tab top active" data-tab="home" role="tab" tabindex="0">ホーム<small>6つの問い</small></div>
         <div class="tab top" data-tab="ew" role="tab" tabindex="0">エッセンシャルワーカー<small>不足と2040年試算</small></div>
         <div class="tab top" data-tab="resk" role="tab" tabindex="0">企業のリスキリング<small>国の動き・ルート・費用</small></div>
         <div class="tab top" data-tab="muni" role="tab" tabindex="0">市町村別<small>人口と支え手 〜2050年</small></div>
@@ -664,7 +704,7 @@
       <div class="phead home">
         <div class="ph-q">このダッシュボードは</div>
         <h2>岡山で「人が足りない仕事」を、何をすれば埋められるかを考えるための道具です</h2>
-        <p class="ph-lead">県庁・市町村・大学・企業が同じ数字を見て打ち手を決められるように、5つの問いの順に並べています。カードのボタンから各ページへ進めます。</p>
+        <p class="ph-lead">県庁・市町村・大学・企業が同じ数字を見て打ち手を決められるように、6つの問いの順に並べています。カードのボタンから各ページへ進めます。</p>
       </div>
       <div class="pulse" id="hmPulse"></div>
       <div class="seesaw"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12.5px"><b>岡山の労働市場には「不足」と同時に、その半分ほどの「余り」があります</b><span class="tag tag-real">岡山労働局 令和8年10月</span></div>
@@ -683,15 +723,19 @@
           <div id="hmYouthBars" class="qbars"></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="gobtn" data-go="youth">2040年を試算する →</button><button type="button" class="gobtn ghost" data-go="flow">若者の流れを見る →</button></div></div>
       </div>
-      <div class="qcards two">
+      <div class="qcards">
         <div class="qcard"><div class="qn">問い 4</div><h3>自分の市町村は、2050年にどうなるのか</h3>
           <div class="qbig" id="hmMuni">—</div><div class="qsub">75歳以上1人を支える20〜64歳の人数（県全体・2025年 → 2050年） <span class="tag tag-est">社人研の公式推計</span></div>
           <div id="hmMuniBars" class="qbars"></div>
           <button type="button" class="gobtn" data-go="muni">27市町村の地図から選ぶ →</button></div>
         <div class="qcard"><div class="qn">問い 5</div><h3>企業は、いる人をどう活かすか（リスキリング）</h3>
-          <div class="qbig" id="hmResk">—</div><div class="qsub">事務の仕事を探す人が求人を上回る人数。国の審議会の検討状況を踏まえて、移すルートと費用（今年度と来年度案）を試算できます <span class="tag tag-real">実データ</span><span class="tag tag-mock">費用は試算</span></div>
+          <div class="qbig" id="hmResk">—</div><div class="qsub">事務の仕事を探す人が求人を上回る人数。業種別・スキル別の需要、国の検討状況、移すルートと費用（今年度と来年度案）を見られます <span class="tag tag-real">実データ</span><span class="tag tag-mock">費用は試算</span></div>
           <div id="hmReskBars" class="qbars"></div>
           <button type="button" class="gobtn" data-go="resk">リスキリング戦略を立てる →</button></div>
+        <div class="qcard"><div class="qn">問い 6</div><h3>学校と企業の調査が集まると、何が見えるか</h3>
+          <div class="qbig" id="hmSvy">—</div><div class="qsub">県内の大学・短大を出て就職した人。どこに本社がある企業へ、どの職種で進んだかは、調査で初めて分かります <span class="tag tag-real">合計は実データ</span><span class="tag tag-mock">内訳は架空</span></div>
+          <div id="hmSvyBars" class="qbars"></div>
+          <button type="button" class="gobtn" data-go="svy">集まった姿を見る →</button></div>
       </div>
       <div class="panel">
         <h2>背景：岡山で起きていること ― 4つの段階はつながっている<span class="tag tag-real">主要数値は実データ</span></h2>
@@ -708,10 +752,10 @@
         <h2>ページの案内と、色の見方</h2>
         <div style="overflow-x:auto"><table class="guide"><thead><tr><th>ページ</th><th>答える問い</th><th>数字の種類</th></tr></thead><tbody>
           <tr><td><span class="jump" data-go="ew">エッセンシャルワーカー：不足と2040年試算</span></td><td>看護・介護など6職種で何人足りず、2040年までに誰が何をすれば埋まるか</td><td><span class="tag tag-real">実データ</span><span class="tag tag-est">県の公式推計</span><span class="tag tag-mock">一部は仮定</span></td></tr>
+          <tr><td><span class="jump" data-go="resk">企業のリスキリング戦略</span></td><td>どの業種で、どのスキルが、何人分必要か。余っている仕事から足りない仕事へ、誰を・何人・いくらで移すか。国の検討状況、今年度と来年度案の助成の違い、自社の準備度</td><td><span class="tag tag-real">求人・求職・今年度の助成率</span><span class="tag tag-chk">来年度は案</span><span class="tag tag-mock">業種×スキルの需要はダミー／ルート・費用は試算</span></td></tr>
           <tr><td><span class="jump" data-go="muni">市町村別：人口と支え手（〜2050年）</span></td><td>27市町村ごとに、人口ピラミッドがどう変わり、75歳以上を何人で支えるか。看護・介護の働き手は足りるか</td><td><span class="tag tag-est">人口＝社人研の公式推計</span><span class="tag tag-mock">看護・介護＝試算</span></td></tr>
-          <tr><td><span class="jump" data-go="resk">企業のリスキリング戦略</span></td><td>余っている仕事から足りない仕事へ、誰を・何人・いくらで移すか。国の検討状況、今年度と来年度案の助成の違い、自社の準備度</td><td><span class="tag tag-real">求人・求職・今年度の助成率</span><span class="tag tag-chk">来年度は案</span><span class="tag tag-mock">ルート・費用は試算</span></td></tr>
-          <tr><td><span class="jump" data-go="svy">学校・企業調査：集まった姿</span></td><td>データ戦略部会の調査案どおりに集まった場合の画面。県内本社企業への就職者（出身高校・分野・職種別）と、県内本社企業の新卒採用の予定・実績</td><td><span class="tag tag-real">合計は学校基本調査</span><span class="tag tag-mock">内訳と企業回答は架空</span></td></tr>
           <tr><td><span class="jump" data-go="flow">若者の流れ</span></td><td>出身地 → 学部 → 就職先で、誰が残り誰が出ていくか</td><td><span class="tag tag-mock">サンプル（大学の集計が届くまで）</span></td></tr>
+          <tr><td><span class="jump" data-go="svy">学校・企業調査：集まった姿</span></td><td>データ戦略部会の調査案どおりに集まった場合の画面。県内本社企業への就職者（出身高校・分野・職種別）と、県内本社企業の新卒採用の予定・実績</td><td><span class="tag tag-real">合計は学校基本調査</span><span class="tag tag-mock">内訳と企業回答は架空</span></td></tr>
           <tr><td><span class="jump" data-go="youth">若手全体の2040年試算</span></td><td>今のままだと若手は何人残るか。どの率を上げればよいか</td><td><span class="tag tag-est">公的推計</span><span class="tag tag-real">現在の率は実データ</span></td></tr>
           <tr><td><span class="jump" data-go="sum">根拠データ ◎・①〜⑦</span></td><td>人口・進学・求人・スキル・戦略17分野の企業・大学別就職・定員シミュレーション（従来のデータはすべてここにあります）</td><td><span class="tag tag-real">主に実データ</span></td></tr>
           <tr><td><span class="jump" data-go="meta">データの整備状況</span></td><td>どのデータが集まっていて、何がまだ無いか</td><td><span class="tag tag-chk">整理</span></td></tr>
@@ -731,20 +775,33 @@
         <div class="ph-q">県内企業のための ― リスキリング戦略</div>
         <h2>自社のどの人材を、どの仕事へ、何人、いくらで移すか</h2>
         <p class="ph-lead" id="rkLead"></p>
-        <div class="ph3"><div><span>わかること</span>県内の余りと不足、国の見通しと審議会の検討状況、移るルート、費用と助成金（今年度と来年度案の比較）、自社の準備度</div><div><span>使っているデータ</span>求人・求職＝岡山労働局（令和8年10月）。2040年の見通し＝経済産業省。制度と検討状況＝内閣官房・厚生労働省・文部科学省の公表資料（2026年12月20日時点）</div><div><span>使い方</span>下の番号を順に進めます。① 現状 → ② 国の動き → ③ ルート → ④ 費用 → ⑤ 準備度 → ⑥ 使える制度</div></div>
+        <div class="ph3"><div><span>わかること</span>県内の余りと不足、業種別・スキル別のリスキリング需要、国の見通しと審議会の検討状況、移るルート、費用と助成金（今年度と来年度案の比較）、自社の準備度</div><div><span>使っているデータ</span>求人・求職＝岡山労働局（令和8年10月）。2040年の見通し＝経済産業省。制度と検討状況＝内閣官房・厚生労働省・文部科学省の公表資料（2026年12月20日時点）</div><div><span>使い方</span>下の番号を順に進めます。① 現状 → ② 業種・スキル別の需要 → ③ 国の動き → ④ ルート → ⑤ 費用 → ⑥ 準備度 → ⑦ 使える制度</div></div>
       </div>
       <nav class="stepnav" id="rkNav" aria-label="このページの目次"></nav>
       <div class="kpis" id="rkKpi" style="grid-template-columns:repeat(4,minmax(0,1fr))"></div>
 
       <div class="panel" id="rk1" data-step="現状">
         <h2>① 県内の「余り」と「不足」― 人は足りないのではなく、偏っている<span class="tag tag-real">岡山労働局 令和8年10月</span></h2>
-        <div class="hint">ハローワークの有効求職者数と有効求人数を、職業の大きな区分ごとに比べました。左（青）は仕事を探す人のほうが多い職業、右（赤）は求人のほうが多い職業です。青の行をクリックすると、その職業から移るルートを③に表示します。</div>
+        <div class="hint">ハローワークの有効求職者数と有効求人数を、職業の大きな区分ごとに比べました。左（青）は仕事を探す人のほうが多い職業、右（赤）は求人のほうが多い職業です。青の行をクリックすると、その職業から移るルートを④に表示します。</div>
         <div id="rkDiv"></div>
         <div class="note note-chk" style="margin-top:12px" id="rkDivNote"></div>
       </div>
 
+      <div class="panel" id="rkDm" data-step="需要">
+        <h2>② 県内企業のリスキリング需要 ― どの業種で、どのスキルが、何人分必要か<span class="tag tag-real">従業者の合計・上位3業種＝経済センサス</span><span class="tag tag-mock">必要な割合・講座の枠＝ダミー</span></h2>
+        <div class="hint">県内の民営事業所で働く約83.9万人について、業種ごとに「今後3年で学び直しが必要な人の割合」をスキル別に置き、必要な人数を出しました。<b>色が濃いマスほど需要が大きい</b>ところです。マス・業種名・スキル名をクリックすると、下に内訳が出ます。1人が複数のスキルを必要とする場合は重ねて数えています（延べ人数）。</div>
+        <div class="kpis" id="rkDK" style="grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:12px"></div>
+        <div class="fbar" id="rkDF"><span class="flab">表示</span><button type="button" class="segbtn active" data-dm="n">人数（延べ）</button><button type="button" class="segbtn" data-dm="r">従業員に占める割合</button><span class="flab" style="margin-left:10px">企業の規模</span><button type="button" class="segbtn active" data-dz="all">すべて</button><button type="button" class="segbtn" data-dz="sme">中小企業</button><button type="button" class="segbtn" data-dz="big">大企業</button><span class="hmleg"><span>少ない</span><i></i><span>多い</span></span></div>
+        <div class="hmwrap"><div class="hm" id="rkHm" role="table" aria-label="業種とスキル別のリスキリング需要"></div></div>
+        <div class="rkroute" style="margin-top:14px">
+          <div class="rkcard" id="rkDD"></div>
+          <div class="rkcard"><div class="qn">スキルごとの需要と、県内で受けられる講座の枠（1年あたり・すべての規模）</div><div class="hint" style="margin:0 0 8px">青い棒＝3年で育てる場合に1年あたり必要な人数。白い印＝県内の講座の年間の枠（ダミー）。印が棒のずっと左にあるスキルほど、講座が足りません。</div><div id="rkDS"></div></div>
+        </div>
+        <div class="note note-mock" style="margin-top:12px"><b>この表の数字について：</b>従業者の合計（838,870人）と上位3業種（製造業・卸売業小売業・医療福祉）は実データです。それ以外の業種の従業者数は、合計に合うように置いた概算です。<b>「必要な人の割合」「中小企業の割合」「講座の枠」はすべてダミー</b>で、画面の形を確かめるためのものです。企業への調査（データ戦略部会の案）で「必要な技能」と「育成の課題」を業種別に集めれば、同じ形のまま実際の値に置き換えられます。</div>
+      </div>
+
       <div class="panel" id="rk2" data-step="国の動き">
-        <h2>② 国の見通しと、審議会・有識者会議の検討状況<span class="tag tag-est">2040年＝経済産業省の推計</span><span class="tag tag-chk">2026年12月20日時点</span></h2>
+        <h2>③ 国の見通しと、審議会・有識者会議の検討状況<span class="tag tag-est">2040年＝経済産業省の推計</span><span class="tag tag-chk">2026年12月20日時点</span></h2>
         <div class="hint">岡山で見えている「事務が余り、現場と専門職が足りない」は、国の2040年の見通しと同じ形です。国の検討は、研修費の補助から<b>「スキルを見えるようにする → 講座をつくる → 受ける → 賃金に反映する」を一続きで支える</b>方向へ動いています。</div>
         <div class="rkpol">
           <div>
@@ -761,14 +818,14 @@
       </div>
 
       <div class="panel" id="rk3" data-step="ルート">
-        <h2>③ 移るルートを選ぶ ― <span id="rkFromName"></span>から、足りない仕事へ<span class="tag tag-chk">ルートは整理・提案</span><span class="tag tag-real">スキルは job tag</span></h2>
-        <div class="hint">線の太さは、移る先の不足の大きさです。ルートをクリックすると、必要な学びとスキルの差、④の費用試算が切り替わります。各ルートには、国が重点を置く人材の型（②）のどれにあたるかを示しています。</div>
+        <h2>④ 移るルートを選ぶ ― <span id="rkFromName"></span>から、足りない仕事へ<span class="tag tag-chk">ルートは整理・提案</span><span class="tag tag-real">スキルは job tag</span></h2>
+        <div class="hint">線の太さは、移る先の不足の大きさです。ルートをクリックすると、必要な学びとスキルの差、⑤の費用試算が切り替わります。各ルートには、国が重点を置く人材の型（③）のどれにあたるかを示しています。</div>
         <div class="rkflow"><svg id="rkFlow" viewBox="0 0 900 400" role="img" aria-label="余っている仕事から足りない仕事へのルート"></svg></div>
         <div class="rkroute" id="rkRoute"></div>
       </div>
 
       <div class="panel" id="rk4" data-step="費用">
-        <h2>④ 自社で試算する ― <span id="rkSimName"></span><span class="tag tag-real">今年度の助成率＝確定</span><span class="tag tag-chk">来年度＝概算要求の案</span><span class="tag tag-mock">時給・採用費は仮の値</span></h2>
+        <h2>⑤ 自社で試算する ― <span id="rkSimName"></span><span class="tag tag-real">今年度の助成率＝確定</span><span class="tag tag-chk">来年度＝概算要求の案</span><span class="tag tag-mock">時給・採用費は仮の値</span></h2>
         <div class="why"><div><span>この試算の問い</span>社内の人をリスキリングする場合、会社の負担はいくらか。今年度の制度と来年度の案で、どれだけ変わるか。</div><div><span>動かすもの</span>助成制度（今年度／来年度案）、訓練後の賃上げ、人数、訓練時間、受講料、時給、採用費</div><div><span>見るところ</span>「会社の実質負担」と、下の「制度ごとの比較」</div></div>
         <div class="simgrid">
           <div class="simctl" id="rkCtl"></div>
@@ -784,7 +841,7 @@
       </div>
 
       <div class="panel" id="rk5" data-step="準備度">
-        <h2>⑤ 自社の準備度をチェックする ― 国が企業に求めている8つのこと<span class="tag tag-chk">労働市場改革分科会とりまとめ・人材開発分科会の論点から整理</span></h2>
+        <h2>⑥ 自社の準備度をチェックする ― 国が企業に求めている8つのこと<span class="tag tag-chk">労働市場改革分科会とりまとめ・人材開発分科会の論点から整理</span></h2>
         <div class="hint">国の検討は「受講させたか」ではなく「スキルを見えるようにし、処遇につなげたか」を問う方向です。できているものにチェックを入れると、次にやることと、使える支援が出ます。</div>
         <div class="rkchk">
           <div id="rkChk"></div>
@@ -793,14 +850,14 @@
       </div>
 
       <div class="panel" id="rk6" data-step="制度">
-        <h2>⑥ 使える制度の早見表 ― いまの制度と、来年度の見通し<span class="tag tag-chk">2026年12月20日時点</span></h2>
+        <h2>⑦ 使える制度の早見表 ― いまの制度と、来年度の見通し<span class="tag tag-chk">2026年12月20日時点</span></h2>
         <div class="fbar" id="rkSupF"><span class="flab">使う人</span></div>
         <div style="overflow-x:auto"><table class="rksup" id="rkSup"></table></div>
         <div class="hint" style="margin:10px 0 0">「決定」は施行済みの制度、「案」は概算要求や審議会資料に載っている段階、「議論中」は審議会で論点になっている段階です。案と議論中は変わる可能性があります。</div>
       </div>
 
       <div class="panel" id="rk7" data-step="県のペース">
-        <h2>⑦ 県全体では、どのくらいのペースが必要か<span class="tag tag-est">2040年の余剰・不足＝公表されている推計</span><span class="tag tag-mock">ペースは試算</span></h2>
+        <h2>⑧ 県全体では、どのくらいのペースが必要か<span class="tag tag-est">2040年の余剰・不足＝公表されている推計</span><span class="tag tag-mock">ペースは試算</span></h2>
         <div class="hint">2040年の就業構造推計では、岡山県で事務職が約5.6万人余り、現場人材が約4.2万人、専門職が約1.8万人足りなくなります。この5.6万人を2040年までに移すには、毎年何人のリスキリングが必要かを見ます。国の目標（大学・専門学校等のリスキリング人口を2030年までに年60万人）を岡山県の人口で按分した値も選べます。</div>
         <div class="simgrid">
           <div class="simctl"><div class="sl"><div class="slh"><span>県内で毎年リスキリングする人数</span><b id="rkPaceV">—</b></div><input type="range" id="rkPace" min="125" max="9000" step="25" value="125" aria-label="県内で毎年リスキリングする人数"><div class="sls">いちばん左がいまの実績（ハレリカ 令和7年：57社・125人）</div></div>
@@ -813,7 +870,7 @@
       </div>
 
       <div class="panel" id="rk8" data-step="17分野">
-        <h2>⑧ 戦略17分野のどこに、リスキリングの需要があるか<span class="tag tag-real">企業＝SalesNow DB／倍率＝岡山労働局</span></h2>
+        <h2>⑨ 戦略17分野のどこに、リスキリングの需要があるか<span class="tag tag-real">企業＝SalesNow DB／倍率＝岡山労働局</span></h2>
         <div class="hint">国の来年度の重点は「17の戦略分野」と「社会インフラ（建設・医療・介護など）」です。丸1つが戦略分野で、右にあるほど主な職種の求人倍率が高く（人が採りにくく）、上にあるほど県内企業の従業員が多い分野です。<b>右上ほど、採用に頼れず社内のリスキリングが効く分野</b>です。丸をクリックすると、主な企業と学びのテーマを表示します。</div>
         <div class="rkscgrid"><div class="fig" style="height:400px"><svg id="rkSc" aria-label="戦略17分野の散布図"></svg></div><div class="rkdet" id="rkDet"></div></div>
       </div>
@@ -831,6 +888,7 @@
 
       <div class="srcbox"><h4>このページの出典</h4><ul>
         <li><b>職業別の有効求人・有効求職（大分類・常用計）、有効求人倍率</b>：岡山労働局「雇用情勢 令和8年10月分」 ― <a href="https://jsite.mhlw.go.jp/okayama-roudoukyoku/content/contents/002910990.pdf" target="_blank" rel="noopener">PDF</a></li>
+        <li><b>県内の従業者数838,870人（民営事業所）、製造業163,799人・卸売業小売業160,365人・医療福祉134,774人</b>：岡山県「令和3年経済センサス‐活動調査 産業横断的集計（確報）岡山県の概要」 ― <a href="https://www.pref.okayama.lg.jp/page/777626.html" target="_blank" rel="noopener">岡山県</a>。ほかの業種の従業者数は合計に合わせた概算、<b>業種×スキルの必要な割合・中小企業の割合・講座の枠はダミー</b>です。</li>
         <li><b>2040年の就業構造推計（改訂版）</b>：経済産業省（2026年3月、産業構造審議会 経済産業政策新機軸部会で確定） ― <a href="https://www.mhlw.go.jp/content/12602000/001670956.pdf" target="_blank" rel="noopener">PDF</a></li>
         <li><b>労働市場改革分科会 とりまとめ</b>：日本成長戦略会議（2026年6月2日） ― <a href="https://www.mhlw.go.jp/content/12602000/001707328.pdf" target="_blank" rel="noopener">PDF</a>／<b>日本成長戦略</b>（2026年7月21日 閣議決定） ― <a href="https://www.cas.go.jp/jp/seisaku/nipponseichosenryaku/pdf/jgs2026.pdf" target="_blank" rel="noopener">PDF</a></li>
         <li><b>令和9年度概算要求の概要</b>（人材開発支援助成金の再編案、17の戦略分野等におけるリ・スキリング人材育成加速化プラン）：厚生労働省 人材開発統括官（2026年8月） ― <a href="https://www.mhlw.go.jp/content/11801000/001759403.pdf" target="_blank" rel="noopener">PDF</a></li>
@@ -927,10 +985,18 @@
         <div class="ph-q">データ戦略部会の調査案 ― 集まったら、こう見える</div>
         <h2>県内の大学を出た人は、どこに本社がある企業へ、どの職種で就職したか。県内本社企業は、どの職種で何人採れたか</h2>
         <p class="ph-lead">第1回データ戦略部会（2026年12月23日）の調査案どおりに、学校と企業からデータが集まった場合の画面です。<b>卒業者・就職者の合計は学校基本調査の実数</b>に合わせ、その内訳（本社所在地・職種・出身高校別）と企業の回答は<b>架空のサンプル</b>で埋めています。</p>
-        <div class="ph3"><div><span>わかること</span>県内本社企業への就職者数（出身高校・分野・職種別）、県外本社の所在地、県内本社企業の新卒採用の予定・実績・未充足、必要な技能</div><div><span>使っているデータ</span>合計＝学校基本調査（令和7年度）、会社数＝経済センサス（令和6年）。内訳と企業回答＝架空。実データが届けば、同じ形で差し替えます</div><div><span>使い方</span>学校を選ぶと、流れ図・集計票・本社所在地が切り替わります。大学別の表の行をクリックしても選べます</div></div>
+        <div class="ph3"><div><span>わかること</span>職種ごとに「県内企業の未充足」と「県外本社へ出た卒業生」を並べた1枚、県内本社企業への就職者数（出身高校・分野・職種別）、県外本社の所在地、県内本社企業の新卒採用の予定・実績・未充足、必要な技能</div><div><span>使っているデータ</span>合計＝学校基本調査（令和7年度）、会社数＝経済センサス（令和6年）。内訳と企業回答＝架空。実データが届けば、同じ形で差し替えます</div><div><span>使い方</span>学校を選ぶと、流れ図・集計票・本社所在地が切り替わります。大学別の表の行をクリックしても選べます</div></div>
       </div>
       <div class="note note-mock" style="margin-bottom:14px"><b>この画面の読み方：</b>緑のタグ（実データ）が付いた数字だけが実際の値です。黄のタグ（架空）の数字は、画面の形を確かめるためのもので、実態を表していません。個人ごとの記録は使っておらず、学校から出る想定の<b>集計値だけ</b>で組み立てています。</div>
       <div class="kpis" id="svKpi" style="grid-template-columns:repeat(5,minmax(0,1fr))"></div>
+
+      <div class="panel" style="border-color:var(--accent)">
+        <h2>★ まず見る1枚 ― 県内企業が採れていない職種に進んだ卒業生は、どこの本社へ行ったか<span class="tag tag-mock">架空</span></h2>
+        <div class="hint">職種ごとに、左は県内の大学・短大を出てその職種で企業に就職した人（<b style="color:#33c88b">緑＝県内本社へ</b>、<b style="color:#ff6b6f">赤＝県外本社へ</b>）。右は県内本社企業の新卒採用（点線＝予定、青＝実績。高卒・専門学校卒・県外大学卒を含む）と、予定に届かなかった人数です。</div>
+        <div id="svOc"></div>
+        <div class="rk3" id="svOcT"></div>
+        <div class="note note-chk" style="margin-top:12px"><b>読むときの注意（部会資料より）：</b>2つの数は数える対象が違います。企業の採用数と学校の就職者数の差は、<b>人材不足数を示しません</b>。企業側は全社の採用数で県外の支店に配属された人を含み、学校側は県内の大学・短大の卒業生だけです。「出会いの問題」「育てる問題」の区分は、傾向を読むための目安です。職種の区分を学校と企業でそろえることが、この1枚の前提になります。</div>
+      </div>
 
       <div class="panel">
         <h2>① 「県内」の数え方で、数字はこう変わる<span class="tag tag-mock">架空</span></h2>
@@ -967,20 +1033,13 @@
       </div>
 
       <div class="panel">
-        <h2>⑥ 職種ごとに見比べる ― 学校の就職者と、企業の新卒採用<span class="tag tag-mock">架空</span></h2>
-        <div class="hint">左は県内の大学・短大を出て<b>県内本社企業に就職した人</b>（学校への調査）。右は県内本社企業の<b>新卒採用の予定と実績</b>（企業への調査。高卒・専門学校卒・県外大学卒を含む）。</div>
-        <div id="svOc"></div>
-        <div class="note note-chk" style="margin-top:12px"><b>読むときの注意（部会資料より）：</b>2つの数は数える対象が違います。企業の採用数と学校の就職者数の差は、<b>人材不足数を示しません</b>。企業側は全社の採用数で県外の支店に配属された人を含み、学校側は県内の大学・短大の卒業生だけです。職種ごとの傾向を比べるために並べています。</div>
-      </div>
-
-      <div class="panel">
-        <h2>⑦ 県内本社企業の声 ― 規模別の充足、必要な技能、育成の課題<span class="tag tag-real">対象の会社数＝経済センサス</span><span class="tag tag-mock">回答＝架空</span></h2>
+        <h2>⑥ 県内本社企業の声 ― 規模別の充足、必要な技能、育成の課題<span class="tag tag-real">対象の会社数＝経済センサス</span><span class="tag tag-mock">回答＝架空</span></h2>
         <div class="rk3" id="svCo" style="margin-top:0"></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="segbtn" data-go="resk">足りない技能を、社内のリスキリングで埋める場合の試算 →</button><button type="button" class="segbtn" data-go="skill">根拠データ④ スキルギャップ →</button></div>
       </div>
 
       <div class="panel">
-        <h2>⑧ 集まったデータの状態<span class="tag tag-mock">架空</span></h2>
+        <h2>⑦ 集まったデータの状態<span class="tag tag-mock">架空</span></h2>
         <div class="hint">ダッシュボードを更新するたびに、どの数字がどこまで信頼できるかを同じ表で確かめます。</div>
         <div style="overflow-x:auto"><table class="svt" id="svQ"></table></div>
       </div>
@@ -1802,7 +1861,7 @@
 
     <div class="foot">
       <b>出典サマリー</b>：①将来人口＝社人研「日本の地域別将来推計人口（令和5年推計）」／総務省「住民基本台帳人口移動報告」／日本政策投資銀行 岡山事務所レポート／岡山県毎月流動人口調査。②進学＝岡山県学校基本調査／文科省「学校基本調査」「大学入学者数等の将来推計（R6.11）」／中教審答申（R7.2）／旺文社教育情報センター。③④＝岡山労働局「雇用情勢 令和8年5月分」／e-Stat 第11表-6／job tag（日本版O-NET）。⑤＝内閣府 戦略17分野／SalesNow DB（岡山県内・正社員100人以上の全695社）／県外本社事業所は各社公式資料。⑥＝各大学公表資料／OLIVE申請書。⑦＝文科省 都道府県別推計／各大学 学則・情報公開ページ。<br>
-      各タブ末尾の「出典」ボックスに個別のURLを掲載しています。数値の年次・定義（単独/連結、在学生/入学者、就職者ベース等）は資料により異なるため、対外資料への引用時は原典をご確認ください。© OLIVE 試作 v4.2（黄色の斜線・「仮定」「サンプル」の表示がある値は架空または仮定）
+      各タブ末尾の「出典」ボックスに個別のURLを掲載しています。数値の年次・定義（単独/連結、在学生/入学者、就職者ベース等）は資料により異なるため、対外資料への引用時は原典をご確認ください。© OLIVE 試作 v5.3（2026年12月27日 更新）（黄色の斜線・「仮定」「サンプル」の表示がある値は架空または仮定）
     </div>
   </main>
 </div>
@@ -4891,7 +4950,7 @@ document.querySelector('#uniInOutTable tbody').innerHTML=uni.map(u=>{
   {from:'運搬・清掃・包装等',to:'建設・採掘',t:'建設機械オペレーター・ICT施工',why:'建設は求人倍率が最も高い。重機やドローンの操作は資格講習で入れる。',learn:['車両系建設機械の技能講習','ドローン測量'],h:60,fee:20,sk:'建設・土木',ind:'建設業'},
   {from:'運搬・清掃・包装等',to:'サービス職業',t:'介護職（初任者研修から）',why:'体を使う仕事の経験が生きる。資格がなくても入れ、働きながら資格を取れる。',learn:['介護職員初任者研修（130時間）'],h:130,fee:10,sk:'介護・福祉',ind:'医療，福祉'}];
  let from='事務', ri=0;
- // ---------- ② 国の見通しと検討状況 ----------
+ // ---------- ③ 国の見通しと検討状況 ----------
  const PT={ai:{n:'AI・ロボットを使う人材',c:'#b48cff'},aew:{n:'アドバンスト・エッセンシャルワーカー',c:'#33c88b'},gen:{n:'現場人材',c:'#ffb020'},oth:{n:'国の重点の型には入らない',c:'#8fa3b5'}};
  ['gen','ai','aew','aew','oth','gen','gen','aew','gen'].forEach((p,i)=>RT[i].p=p);
  const NAT=[['事務職',437,0],['専門職（全体）',-181,0],['うち AI・ロボットを使う人材',-339,1],['現場人材（全体）',-260,0],['うち 生産工程',-206,1],['うち その他の現場',-54,1]];
@@ -4905,20 +4964,20 @@ document.querySelector('#uniInOutTable tbody').innerHTML=uni.map(u=>{
   ['2026年6月2日','cas','ok','日本成長戦略会議 労働市場改革分科会 とりまとめ','17の戦略分野と、建設・医療・介護などの社会インフラ分野で、スキルの標準化・可視化から講座の開発・提供までを一続きで支える。業界団体が講座を開発しやすいよう助成金を見直す。所管大臣が講座を認定する制度をつくった場合、教育訓練給付の対象にすることを検討。中小企業には、ポリテクセンター等による人材育成プランづくりの伴走と、複数企業の共同訓練。','個別の会社の研修費補助から、業界でつくる講座と、訓練後の処遇へ重心が移ります。企業には、必要なスキルの書き出しと能力開発計画が求められます。'],
   ['2026年7月21日','cas','ok','骨太の方針2026・日本成長戦略を閣議決定','17の戦略分野と、それを支えるエッセンシャルサービスの担い手を育てる。デジタル技術を使って今より高い賃金を得る「アドバンスト・エッセンシャルワーカー」の育成。大学・専門学校等のリスキリング人口を2030年までに年60万人にする目標。「全世代型リスキリング国民運動」。','介護・建設・物流などの現場で、デジタルを使える人を育てて賃金を上げることが、国の柱の1つになりました。'],
   ['2026年7月22日','meti','ok','地域人材育成構想会議（中国ブロック）','産業界・教育界・労働界が、地域ごとの人材需要を踏まえて人材育成を話し合う場。経済産業省の資料に、中国ブロックの開催日として記載されています。中国地域では、半導体の協議会が岡山大学と連携して半導体講座を開いています。','県内の必要人材を、産学官で決める場ができています。OLIVEの検討とつなげられます。'],
-  ['2026年8月','all','plan','令和9年度概算要求：17の戦略分野等におけるリ・スキリング人材育成加速化プラン','厚生労働・経済産業・文部科学の共同要求は1,909億円。人材開発支援助成金は539億円から602億円へ。コースは「訓練実施」と「休暇制度導入」の2系統に組み替える案で、今の「事業展開等リスキリング支援コース」の名前はありません。業界団体のスキル可視化・講座開発を助成の対象に加える案。大学の短期講座の開発は22億円から337億円へ。','予算は増えますが、正社員向けの一般的な訓練は助成率が75%から45%に下がる案です（④で比較できます）。'],
+  ['2026年8月','all','plan','令和9年度概算要求：17の戦略分野等におけるリ・スキリング人材育成加速化プラン','厚生労働・経済産業・文部科学の共同要求は1,909億円。人材開発支援助成金は539億円から602億円へ。コースは「訓練実施」と「休暇制度導入」の2系統に組み替える案で、今の「事業展開等リスキリング支援コース」の名前はありません。業界団体のスキル可視化・講座開発を助成の対象に加える案。大学の短期講座の開発は22億円から337億円へ。','予算は増えますが、正社員向けの一般的な訓練は助成率が75%から45%に下がる案です（⑤で比較できます）。'],
   ['2026年9月2日','mext','ok','文部科学省が全大学に取組の充実を依頼','総合教育政策局長と高等教育局長の連名の通知。2023年度の受講者は大学等が約5.6万人、専門学校の22歳以上の入学者が約5.8万人で、年60万人の目標とは開きがあります（解説記事で確認）。','大学・専門学校の社会人向け講座が増える見込みです。企業は、ほしい講座を大学に伝える側に回れます。'],
   ['2026年9月30日','mhlw','ok','第58回 労働政策審議会','使用者側の委員が、日本商工会議所の調査として「リスキリングの必要性を感じるが十分に取り組めていない」企業が7割近いと紹介。個社で研修を組めない中小企業には、業界団体向けの訓練プログラム支援が有益との意見。','中小企業は1社で抱えず、業界団体や商工会議所の講座に乗る形が現実的です。'],
-  ['2026年10月9日','mhlw','talk','第60回 人材開発分科会：今後の人材開発政策の論点','論点は3つ。①スキルの可視化・標準化 → 講座の開発 → 身につけたスキルを採用と処遇につなげる環境。②中小企業などで、能力の獲得と発揮を生産性の向上に結びつける環境。③成長分野・エッセンシャル分野の公的職業訓練での、国と都道府県・地域の役割分担。職種とレベルで賃金との関係を示す「キャリアラダー」を国が作成中（解説記事で確認）。','訓練後にどの等級・賃金になるかを、先に決めておくことが問われます（⑤のチェック）。'],
-  ['2026年10〜12月','mhlw','talk','雇用保険部会：教育訓練支援給付金と助成金の整理','令和8年度末までの暫定措置である教育訓練支援給付金を続けるかが論点。12月3日の資料に、助成金の4コースを2コースにまとめる案（解説記事で確認）。','個人向けの給付の一部も、来年度の扱いが決まっていません（⑥の表）。'],
+  ['2026年10月9日','mhlw','talk','第60回 人材開発分科会：今後の人材開発政策の論点','論点は3つ。①スキルの可視化・標準化 → 講座の開発 → 身につけたスキルを採用と処遇につなげる環境。②中小企業などで、能力の獲得と発揮を生産性の向上に結びつける環境。③成長分野・エッセンシャル分野の公的職業訓練での、国と都道府県・地域の役割分担。職種とレベルで賃金との関係を示す「キャリアラダー」を国が作成中（解説記事で確認）。','訓練後にどの等級・賃金になるかを、先に決めておくことが問われます（⑥のチェック）。'],
+  ['2026年10〜12月','mhlw','talk','雇用保険部会：教育訓練支援給付金と助成金の整理','令和8年度末までの暫定措置である教育訓練支援給付金を続けるかが論点。12月3日の資料に、助成金の4コースを2コースにまとめる案（解説記事で確認）。','個人向けの給付の一部も、来年度の扱いが決まっていません（⑦の表）。'],
   ['2026年12月下旬〜2027年4月','all','tbd','政府予算案 → 支給要領で確定','来年度の助成率・上限・要件は、政府予算案と、2027年4月ごろの省令・支給要領で決まります。この画面の「来年度案」は、それまでの暫定の数字です。','今年度の率を使うなら、訓練開始の1か月前までに計画届が必要です。年度末にかかる訓練は労働局に確認を。']];
  let tlf='all';
  $('rkTlF').innerHTML+=[['all','すべて']].concat(Object.entries(WHO).filter(e=>e[0]!=='all').map(e=>[e[0],e[1][0]])).map(x=>`<button type="button" class="segbtn${x[0]===tlf?' active':''}" data-w="${x[0]}">${x[1]}</button>`).join('');
  function drawTl(){$('rkTl').innerHTML=TL.map((t,i)=>({t,i})).filter(x=>tlf==='all'||x.t[1]===tlf||x.t[1]==='all').map(x=>{const t=x.t;return `<li style="--c:${WHO[t[1]][1]}" data-i="${x.i}"${x.i===4?' class="open"':''}><div class="td">${t[0]}・${WHO[t[1]][0]}<span class="st st-${t[2]}">${ST[t[2]]}</span></div><div class="tt">${t[3]}</div><div class="tb">${t[4]}<span class="tm">企業にとって：${t[5]}</span></div></li>`;}).join('');
   $('rkTl').querySelectorAll('li').forEach(li=>li.addEventListener('click',()=>li.classList.toggle('open')));}
  $('rkTlF').querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>{tlf=b.dataset.w;$('rkTlF').querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('active',x===b));drawTl();}));
- $('rkShift').innerHTML=[['#b48cff','AI・ロボットを使う人材','全国で339万人の不足。事務の経験者が、自分の業務をAIやノーコードで自動化する側に回る。③の「社内のDX・データ活用」がこれにあたります。'],['#33c88b','アドバンスト・エッセンシャルワーカー','介護・建設・物流などの現場で、デジタルを使って今より高い賃金を得る人。③の「介護の記録・ICT運用」「建設ディレクター」「ICT施工」がこれにあたります。'],['#ffb020','現場人材','全国で260万人の不足（うち生産工程206万人）。岡山は製造業の比重が大きく、影響を受けやすい層です。③の「生産管理」「機械オペレーター」「運転者」「介護職」。']].map(x=>`<div style="--c:${x[0]}"><b>${x[1]}</b><small>${x[2]}</small></div>`).join('');
+ $('rkShift').innerHTML=[['#b48cff','AI・ロボットを使う人材','全国で339万人の不足。事務の経験者が、自分の業務をAIやノーコードで自動化する側に回る。④の「社内のDX・データ活用」がこれにあたります。'],['#33c88b','アドバンスト・エッセンシャルワーカー','介護・建設・物流などの現場で、デジタルを使って今より高い賃金を得る人。④の「介護の記録・ICT運用」「建設ディレクター」「ICT施工」がこれにあたります。'],['#ffb020','現場人材','全国で260万人の不足（うち生産工程206万人）。岡山は製造業の比重が大きく、影響を受けやすい層です。④の「生産管理」「機械オペレーター」「運転者」「介護職」。']].map(x=>`<div style="--c:${x[0]}"><b>${x[1]}</b><small>${x[2]}</small></div>`).join('');
 
- // ---------- ⑤ 準備度チェック ----------
+ // ---------- ⑥ 準備度チェック ----------
  const CK=[['見える化','経営の計画と、人材の計画がつながっている','3年後にどの事業を伸ばし、そのために何人のどんな人が要るかを書いている。','とりまとめ：経営戦略に連動した人材戦略'],
   ['見える化','余る業務と足りない業務を、職種ごとに数えている','①の県全体の表と同じものを、自社で作る。','このページの①を自社の人数に置きかえる'],
   ['見える化','必要なスキルを書き出している','足りない職種に必要なスキルを、job tag やスキル標準を使って言葉にしている。','job tag／来年度案：業界団体のスキル可視化に助成'],
@@ -4935,7 +4994,7 @@ document.querySelector('#uniInOutTable tbody').innerHTML=uni.map(u=>{
   const stg=n>=7?['処遇までつながっている','国が目指す形に近い状態です。業界団体の講座づくりに参加し、他社の受け皿になる段階です。']:n>=4?['受講はできるが、処遇が弱い','訓練はできても賃金や配置につながらないと、来年度案では助成率が下がります。']:n>=1?['計画づくりの段階','まず「数える」「書き出す」から。助成金の申請にも計画が要ります。']:['これから','チェックを入れると、次にやることが出ます。'];
   $('rkStage').innerHTML=`<h3>${stg[0]}</h3>${stg[1]}${todo.length?`<div style="margin-top:8px;font-size:11.5px;color:var(--muted)">次にやること</div><ul>${todo.slice(0,3).map(x=>`<li>${x.c[1]}</li>`).join('')}</ul>`:''}<div style="font-size:10.5px;color:var(--muted2);margin-top:8px">チェックはこの端末のブラウザにだけ保存されます。</div>`;}
 
- // ---------- ⑥ 制度の早見表 ----------
+ // ---------- ⑦ 制度の早見表 ----------
  const SUP=[['co','人材開発支援助成金（事業展開等リスキリング支援コース）<small>厚生労働省／窓口：岡山労働局</small>','受講料の75%（大企業60%）＋賃金1時間1,000円（同500円）。10時間以上のOFF-JT','令和8年度末で終了の見込み。来年度の表に名前がない','plan',1],
   ['co','人材開発支援助成金（来年度案：訓練実施コース・一般訓練）','―','受講料の45%（大企業30%）＋賃金800円（同400円）。訓練後に賃金5%以上アップで60%・1,000円。事業展開の訓練には設備投資の加算（導入費の50%・中小企業）','plan',1],
   ['co','同（来年度案：非正規雇用の人向けの訓練）','―','受講料の75%（大企業60%）＋賃金1,000円（同500円）','plan',0],
@@ -4953,9 +5012,60 @@ document.querySelector('#uniInOutTable tbody').innerHTML=uni.map(u=>{
  function drawSup(){$('rkSup').innerHTML=`<thead><tr><th>制度</th><th>使う人</th><th>いま（令和8年度）</th><th>来年度（令和9年度）の見通し</th><th>状態</th></tr></thead><tbody>`+SUP.filter(s=>sf==='all'||s[0]===sf).map(s=>`<tr${s[5]?' class="hl"':''}><td>${s[1]}</td><td>${SF[s[0]]}</td><td>${s[2]}</td><td>${s[3]}</td><td><span class="st st-${s[4]}" style="margin:0">${ST[s[4]]}</span></td></tr>`).join('')+'</tbody>';}
  $('rkSupF').querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{sf=b.dataset.f;$('rkSupF').querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('active',x===b));drawSup();}));
 
+ // ---------- ② リスキリング需要（業種×スキル。従業者の合計と上位3業種＝令和3年経済センサス、ほかはダミー） ----------
+ PT.s17={n:'戦略17分野（エネルギー・GX）',c:'#3ea6ff'};
+ // [業種, 従業者数, 実データか, 中小企業の割合(仮)]
+ const DI=[['製造業',163799,1,.62],['卸売業・小売業',160365,1,.78],['医療・福祉',134774,1,.80],['宿泊業・飲食サービス業',62000,0,.85],['サービス業（その他）',62000,0,.80],['建設業',52000,0,.90],['運輸業・郵便業',50000,0,.75],['教育・学習支援業',30000,0,.60],['生活関連サービス・娯楽業',30000,0,.88],['学術研究・専門技術サービス業',20000,0,.85],['金融業・保険業',17000,0,.35],['不動産業・物品賃貸業',15000,0,.85],['情報通信業',11000,0,.55],['農林漁業・その他',30932,0,.92]];
+ const DSK=[{n:'デジタルの基礎',d:'表計算・データの扱い・生成AIを仕事で使う',h:30,fee:5,p:'ai',sup:2400},{n:'業務のデジタル化',d:'ノーコードや自動化で、自分の業務を作り替える',h:80,fee:20,p:'ai',sup:900},{n:'データ分析・AI活用',d:'データ分析、AIの活用、システム開発',h:150,fee:30,p:'ai',sup:500},{n:'ロボット・自動化設備',d:'産業用ロボット・自動化ラインの運用と保全',h:120,fee:20,p:'gen',sup:350},
+  {n:'GX・省エネ',d:'省エネ診断、脱炭素の計画、環境対応',h:40,fee:10,p:'s17',sup:200},{n:'現場マネジメント',d:'現場をまとめる、人を育てる、複数の工程をこなす',h:40,fee:8,p:'gen',sup:1200},{n:'デジタル営業・EC',d:'顧客データの活用、ネット販売、デジタル広告',h:40,fee:8,p:'oth',sup:600},{n:'現場のICT機器',d:'介護記録・見守りセンサー、運行管理、ICT施工',h:60,fee:10,p:'aew',sup:450}];
+ // 今後3年で学び直しが必要な人の割合（%・ダミー）
+ const DR=[[9,4,2,6,3,4,1,1],[10,4,2,1,1,3,6,1],[8,2,1,.5,.5,4,.5,8],[6,2,.5,1,1,4,3,1],[7,3,1,1,1,3,2,2],[7,3,1,2,2,5,1,4],[6,2,1,2,2,3,1,6],[9,3,2,0,.5,3,1,1],[6,2,.5,.5,.5,3,3,1],[8,5,4,1,2,3,2,1],[10,7,4,0,1,3,4,.5],[7,3,1,0,1,2,3,.5],[3,5,9,1,1,3,2,.5],[5,2,1,2,2,2,2,1]];
+ let dMode='n',dSize='all',dI=0,dS=3;
+ const dEmp=(i,z)=>{const e=DI[i][1],s=DI[i][3];z=z||dSize;return z==='sme'?e*s:z==='big'?e*(1-s):e;};
+ const dVal=(i,s,z)=>{const e=DI[i][1],sh=DI[i][3],b=DR[i][s]/100,a=e*sh*b*1.06,c=e*(1-sh)*b*.82;z=z||dSize;return z==='sme'?a:z==='big'?c:a+c;};
+ const dRow=(i,z)=>DSK.reduce((t,_,s)=>t+dVal(i,s,z),0),dCol=(s,z)=>DI.reduce((t,_,i)=>t+dVal(i,s,z),0);
+ const r10=v=>Math.round(v/10)*10,tip=(e,h)=>{const t=$('ttip');t.innerHTML=h;t.style.display='block';t.style.left=Math.min(innerWidth-310,e.clientX+14)+'px';t.style.top=Math.min(innerHeight-110,e.clientY+16)+'px';},tipOff=()=>{$('ttip').style.display='none';};
+ function drawDem(){
+  const cells=DI.map((_,i)=>DSK.map((_,s)=>dMode==='n'?dVal(i,s):dVal(i,s)/dEmp(i)*100)),mx=Math.max(...cells.flat()),rows=DI.map((_,i)=>dRow(i)),cols=DSK.map((_,s)=>dCol(s)),tot=rows.reduce((a,b)=>a+b,0),mxR=Math.max(...rows),empT=DI.reduce((a,_,i)=>a+dEmp(i),0);
+  const show=v=>dMode==='n'?(v<5?'—':fmt(r10(v))):(v<.05?'—':v.toFixed(1)+'%');
+  let h=`<div class="hx">業種 ＼ スキル</div>`+DSK.map((k,s)=>`<button type="button" class="hh${dS===s&&dI==null?' on':''}" data-s="${s}" title="${k.d}">${k.n}</button>`).join('')+`<div class="hx" style="justify-content:flex-start">${dMode==='n'?'業種の計（延べ）':'計（延べ）'}</div>`;
+  DI.forEach((d,i)=>{h+=`<button type="button" class="hr${dI===i&&dS==null?' on':''}" data-i="${i}"><span>${d[0]}</span><small>${(dEmp(i)/1e4).toFixed(1)}万人${d[2]?'':'（概算）'}</small></button>`+
+   cells[i].map((v,s)=>{const t=Math.pow(v/mx,.6),on=dI===i&&dS===s,dim=(dI!=null&&dS==null&&dI!==i)||(dS!=null&&dI==null&&dS!==s);return `<button type="button" class="hc${on?' on':''}${dim?' dim':''}" data-i="${i}" data-s="${s}" style="background:rgba(62,166,255,${(.06+.94*t).toFixed(3)});color:${t>.55?'#04121f':'#dfe9f2'}">${show(v)}</button>`;}).join('')+
+   `<div class="ht"><i style="width:${rows[i]/mxR*52}px"></i>${dMode==='n'?fmt(r10(rows[i])):(rows[i]/dEmp(i)*100).toFixed(0)+'%'}</div>`;});
+  h+=`<div class="hx hf" style="position:sticky;left:0;z-index:2">スキルの計（延べ）</div>`+cols.map(v=>`<div class="hf">${dMode==='n'?fmt(r10(v)):(v/empT*100).toFixed(1)+'%'}</div>`).join('')+`<div class="hf" style="justify-content:flex-start;padding-left:8px">${dMode==='n'?fmt(r10(tot)):(tot/empT*100).toFixed(0)+'%'}</div>`;
+  $('rkHm').innerHTML=h;
+  $('rkHm').querySelectorAll('.hc').forEach(c=>{const i=+c.dataset.i,s=+c.dataset.s;c.addEventListener('click',()=>{dI=i;dS=s;drawDem();});
+   c.addEventListener('mousemove',e=>tip(e,`<b>${DI[i][0]} × ${DSK[s].n}</b><br>必要な人数（延べ・3年）：<b>${fmt(r10(dVal(i,s)))}人</b><br>従業員に占める割合：${(dVal(i,s)/dEmp(i)*100).toFixed(1)}%<br><span style="color:#ffc35a">割合はダミー</span>`));c.addEventListener('mouseleave',tipOff);});
+  $('rkHm').querySelectorAll('.hr').forEach(c=>c.addEventListener('click',()=>{dI=+c.dataset.i;dS=null;drawDem();}));
+  $('rkHm').querySelectorAll('.hh').forEach(c=>c.addEventListener('click',()=>{dS=+c.dataset.s;dI=null;drawDem();}));
+  // KPI
+  const iMax=rows.indexOf(mxR),sMax=cols.indexOf(Math.max(...cols)),supT=DSK.reduce((a,k)=>a+k.sup,0),allT=DI.reduce((a,_,i)=>a+dRow(i,'all'),0);
+  $('rkDK').innerHTML=[['学び直しが必要な人（延べ・3年）',fmt(r10(tot))+'人',`対象の従業者 ${(empT/1e4).toFixed(1)}万人の${(tot/empT*100).toFixed(0)}%にあたる`,'mock'],['需要が最も大きい業種',DI[iMax][0],fmt(r10(mxR))+'人（延べ）','mock'],['需要が最も大きいスキル',DSK[sMax].n,fmt(r10(cols[sMax]))+'人（延べ）','mock'],['県内の講座の枠（年）',fmt(supT)+'人',`1年あたりの需要 ${fmt(r10(allT/3))}人の${(supT/(allT/3)*100).toFixed(0)}%（すべての規模）`,'mock']]
+   .map(k=>`<div class="kpi"><div class="l">${k[0]} <span class="tag tag-${k[3]}" style="margin:0">ダミー</span></div><div class="v" style="font-size:${k[1].length>9?'17px':''}">${k[1]}</div><div class="d">${k[2]}</div></div>`).join('');
+  // 内訳カード
+  const bars=(items,c)=>{const m=Math.max(...items.map(x=>x[1]),1);return items.map(x=>`<div class="srow"><span style="font-size:12px">${x[0]}</span><div class="strack"><div class="sfill" style="width:${x[1]/m*100}%;background:${c}"></div></div><span class="sval">${fmt(r10(x[1]))}人</span></div>`).join('');};
+  const topS=i=>DSK.map((k,s)=>[k.n,dVal(i,s)]).sort((a,b)=>b[1]-a[1]).slice(0,4),topI=s=>DI.map((d,i)=>[d[0],dVal(i,s)]).sort((a,b)=>b[1]-a[1]).slice(0,4);
+  let dd='';
+  if(dI!=null&&dS!=null){const k=DSK[dS],v=dVal(dI,dS);
+   dd=`<div class="qn">選んだマス</div><h3>${DI[dI][0]} × ${k.n}</h3><span class="ptag" style="--c:${PT[k.p].c}">国の重点の型：${PT[k.p].n}</span><div style="font-size:12.5px;color:#cfe0ee">${k.d}。</div>`+
+    `<div class="rkm"><div><b>${fmt(r10(v))}人</b>必要な人数（延べ・3年）</div><div><b>${(v/dEmp(dI)*100).toFixed(1)}%</b>この業種の従業員に占める割合</div><div><b>${fmt(r10(v/3))}人</b>1年あたり（3年で育てる場合）</div></div>`+
+    `<div class="ddb"><div><div class="rksub" style="margin:0 0 2px">この業種で必要なスキル（上位）</div>${bars(topS(dI),'#3ea6ff')}</div><div><div class="rksub" style="margin:0 0 2px">このスキルが必要な業種（上位）</div>${bars(topI(dS),'#33c88b')}</div></div>`+
+    `<div style="font-size:11.5px;color:var(--muted);margin-top:8px">学びの目安：約${k.h}時間・受講料 約${k.fee}万円（仮）</div><button type="button" class="gobtn" style="margin-top:10px" id="rkDGo">この学びを1社10人で受ける場合の費用を試算する（⑤へ）↓</button>`;}
+  else if(dI!=null){dd=`<div class="qn">選んだ業種</div><h3>${DI[dI][0]}</h3><div style="font-size:12.5px;color:#cfe0ee">従業者 ${fmt(dEmp(dI))}人${DI[dI][2]?'（令和3年経済センサス）':'（概算）'}のうち、延べ <b>${fmt(r10(dRow(dI)))}人</b>分の学び直しが必要（ダミー）。</div><div class="rksub" style="margin:12px 0 2px">スキル別の必要人数</div>${bars(DSK.map((k,s)=>[k.n,dVal(dI,s)]).sort((a,b)=>b[1]-a[1]),'#3ea6ff')}<div class="hint" style="margin:8px 0 0">マスをクリックすると、学びの目安と費用の試算に進めます。</div>`;}
+  else{const k=DSK[dS];dd=`<div class="qn">選んだスキル</div><h3>${k.n}</h3><span class="ptag" style="--c:${PT[k.p].c}">国の重点の型：${PT[k.p].n}</span><div style="font-size:12.5px;color:#cfe0ee">${k.d}。県内で延べ <b>${fmt(r10(dCol(dS)))}人</b>分の需要（ダミー）。学びの目安は約${k.h}時間。</div><div class="rksub" style="margin:12px 0 2px">業種別の必要人数</div>${bars(DI.map((d,i)=>[d[0],dVal(i,dS)]).sort((a,b)=>b[1]-a[1]).slice(0,8),'#33c88b')}`;}
+  $('rkDD').innerHTML=dd;
+  const go=$('rkDGo');if(go)go.addEventListener('click',()=>{const k=DSK[dS];setS('n',10);setS('h',k.h);setS('fee',k.fee);sim();$('rkSimName').textContent=DI[dI][0]+'：'+k.n;$('rkCtl').scrollIntoView({behavior:'smooth',block:'center'});});
+  // スキル別の需要と講座の枠
+  const need=DSK.map((_,s)=>dCol(s,'all')/3),mN=Math.max(...need);
+  $('rkDS').innerHTML=DSK.map((k,s)=>{const cv=k.sup/need[s];return `<div class="dsr${dS===s?' on':''}" data-s="${s}"><span>${k.n}</span><div class="skt"><i style="width:${need[s]/mN*100}%"></i><u style="left:calc(${Math.min(100,k.sup/mN*100)}% - 1px)"></u></div><span>年 <b>${fmt(r10(need[s]))}人</b>／枠 ${fmt(k.sup)}人<br><b style="color:${cv<.15?'var(--short)':cv<.4?'var(--warn)':'var(--ok)'}">${(cv*100).toFixed(0)}%</b> をまかなえる</span></div>`;}).join('');
+  $('rkDS').querySelectorAll('.dsr').forEach(r=>r.addEventListener('click',()=>{dS=+r.dataset.s;dI=null;drawDem();}));
+ }
+ $('rkDF').querySelectorAll('[data-dm]').forEach(b=>b.addEventListener('click',()=>{dMode=b.dataset.dm;$('rkDF').querySelectorAll('[data-dm]').forEach(x=>x.classList.toggle('active',x===b));drawDem();}));
+ $('rkDF').querySelectorAll('[data-dz]').forEach(b=>b.addEventListener('click',()=>{dSize=b.dataset.dz;$('rkDF').querySelectorAll('[data-dz]').forEach(x=>x.classList.toggle('active',x===b));drawDem();}));
+
  // ---------- 目次 ----------
  const PN=[...document.querySelectorAll('#tab-resk .panel[data-step]')];
- $('rkNav').innerHTML=PN.map((p,i)=>`<a data-t="${p.id}"><b>${'①②③④⑤⑥⑦⑧'[i]}</b>${p.dataset.step}</a>`).join('');
+ $('rkNav').innerHTML=PN.map((p,i)=>`<a data-t="${p.id}"><b>${'①②③④⑤⑥⑦⑧⑨'[i]}</b>${p.dataset.step}</a>`).join('');
  $('rkNav').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>$(a.dataset.t).scrollIntoView({behavior:'smooth',block:'start'})));
  if(window.IntersectionObserver){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$('rkNav').querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.t===e.target.id));}),{rootMargin:'-30% 0px -60% 0px'});PN.forEach(p=>io.observe(p));}
 
@@ -4978,7 +5088,7 @@ document.querySelector('#uniInOutTable tbody').innerHTML=uni.map(u=>{
   const j=G('事務'),u=G('運搬・清掃・包装等');
   $('rkDivNote').innerHTML=`💡 余りは<b>事務（${fmt(-j.gap)}人）</b>と<b>運搬・清掃・包装等（${fmt(-u.gap)}人）</b>の2つに集中しています。事務は求人1件に対して仕事を探す人が${(1/j.r).toFixed(1)}人。逆に建設・採掘は${G('建設・採掘').r.toFixed(2)}倍、サービス職業（介護を含む）は${G('サービス職業').r.toFixed(2)}倍です。<br>ハローワークを通らない採用は含まれません。また「余り」は失業者の数ではなく、その職業を希望して探している人が求人より多い、という意味です。`;}
 
- // ---------- ② ルート ----------
+ // ---------- ③ ルート ----------
  function drawFlow(){const rs=RT.map((r,i)=>({r,i})).filter(x=>x.r.from===from),s=G(from),H=400,ys=rs.map((_,k)=>40+k*((H-80)/Math.max(1,rs.length-1))),mx=Math.max(...rs.map(x=>G(x.r.to).gap));
   let svg=`<rect x="24" y="${H/2-70}" width="190" height="140" rx="12" fill="rgba(79,157,255,.18)" stroke="#4f9dff" stroke-width="1.5"/><text x="119" y="${H/2-28}" text-anchor="middle" fill="#8fa3b5" font-size="12">余っている仕事</text><text x="119" y="${H/2}" text-anchor="middle" fill="#fff" font-size="17" font-weight="800">${from}</text><text x="119" y="${H/2+28}" text-anchor="middle" fill="#4f9dff" font-size="15" font-weight="700">${fmt(-s.gap)}人</text><text x="119" y="${H/2+48}" text-anchor="middle" fill="#8fa3b5" font-size="11">求職が求人を上回る</text>`;
   rs.forEach((x,k)=>{const g=G(x.r.to),w=6+g.gap/mx*26,y=ys[k],on=x.i===ri;
@@ -4994,13 +5104,13 @@ document.querySelector('#uniInOutTable tbody').innerHTML=uni.map(u=>{
   $('rkRoute').innerHTML=`<div class="rkcard"><div class="qn">選んだルート</div><h3>${r.from} → ${r.t}</h3><span class="ptag" style="--c:${PT[r.p].c}">国の重点の型：${PT[r.p].n}</span><div style="font-size:12.5px;line-height:1.75;color:#cfe0ee">${r.why}</div>`+
    `<div style="font-size:11.5px;color:var(--muted);margin-top:10px">必要な学び</div><div class="rkchips">${r.learn.map(l=>`<span class="rkchip">${l}</span>`).join('')}</div>`+
    `<div class="rkm"><div><b>${fmt(g.gap)}人</b>移る先の不足（${g.n}）</div><div><b>約${r.h}時間</b>訓練時間の目安</div><div><b>${w?w.v+'千円':'—'}</b>移る先の業種の賃金（${r.ind}・全国・月）</div></div>`+
-   `<button type="button" class="gobtn" style="margin-top:12px" id="rkGoSim">このルートで費用を試算する（④へ）↓</button></div>`+
+   `<button type="button" class="gobtn" style="margin-top:12px" id="rkGoSim">このルートで費用を試算する（⑤へ）↓</button></div>`+
    `<div class="rkcard"><div class="qn">スキルの差（job tag・0〜100）</div>${sk}</div>`;
   $('rkGoSim').addEventListener('click',()=>$('rkCtl').scrollIntoView({behavior:'smooth',block:'center'}));
   $('rkSimName').textContent=r.from+' → '+r.t;
   setS('h',r.h);setS('fee',r.fee);sim();}
 
- // ---------- ④ 試算（今年度の制度と来年度案を切り替え） ----------
+ // ---------- ⑤ 試算（今年度の制度と来年度案を切り替え） ----------
  const SL=[{k:'n',n:'リスキリングする人数',min:1,max:200,step:1,v:10,u:'人'},{k:'h',n:'1人あたりの訓練時間',min:10,max:300,step:5,v:80,u:'時間'},{k:'fee',n:'1人あたりの受講料',min:0,max:80,step:1,v:15,u:'万円'},{k:'wage',n:'訓練を受ける人の時給（賃金）',min:1104,max:4000,step:1,v:2000,u:'円',s:'初期値2,000円は仮の値。下限は岡山県の最低賃金1,104円（2026年）'},{k:'rec',n:'外から1人採用する場合の費用',min:20,max:300,step:5,v:100,u:'万円',s:'求人広告・紹介料・採用にかかる人件費など。初期値100万円は仮の値'}];
  const RG={r8:{n:'今年度の制度',l:'今年度：事業展開等リスキリング支援コース',st:'ok',s:'2027年3月末まで',rate:[.75,.60],w:[1000,500],ann:1e8},
   r9:{n:'来年度案（一般訓練）',l:'来年度案：一般訓練',st:'plan',s:'概算要求の案',rate:[.45,.30],w:[800,400],rateR:[.60,.45],wR:[1000,500],ann:1e7},
@@ -5039,7 +5149,7 @@ document.querySelector('#uniInOutTable tbody').innerHTML=uni.map(u=>{
   $('rkVerdict').innerHTML=`💡 同じ訓練でも、<b>今年度の制度なら${man(a)}</b>、来年度案の一般訓練では<b>${man(b9)}</b>（${b9>a?'+'+man(b9-a):'差なし'}）。賃上げ5%を組み合わせると${man(b9r)}まで下がります。国は「受けさせたか」より「賃金に反映したか」に助成を寄せる方向です。<br>`+
    (c.net<rec?`この条件では、外から採用する場合（${man(rec)}）より<b style="color:var(--ok)">${man(rec-c.net)}安く</b>済みます。`:`この条件では、外から採用する場合（${man(rec)}）より<b style="color:var(--short)">${man(c.net-rec)}高く</b>なります。`)+`移る先の「${gp.n}」は求人倍率${gp.r.toFixed(2)}倍で、費用をかけても採用で集まりにくい職業です。`;}
 
- // ---------- ④ ペース ----------
+ // ---------- ⑤ ペース ----------
  $('rkDots').innerHTML=Array.from({length:56},()=>'<i></i>').join('');
  function pace(){const x=+$('rkPace').value,tot=x*14,p=Math.min(100,tot/56000*100);$('rkPaceV').textContent=fmt(x)+'人／年';$('rkPaceN').textContent=fmt(tot)+'人';$('rkPaceN').style.color=p>=100?'var(--ok)':p>=50?'var(--warn)':'var(--short)';
   $('rkPaceS').innerHTML=`余剰5.6万人に対して <b>${p.toFixed(1)}%</b>`;$('rkPaceB').style.width=p+'%';$('rkPaceP').textContent=p.toFixed(0)+'%';
@@ -5048,7 +5158,7 @@ document.querySelector('#uniInOutTable tbody').innerHTML=uni.map(u=>{
  $('rkPace').addEventListener('input',pace);
  document.querySelectorAll('[data-pace]').forEach(b=>b.addEventListener('click',()=>{$('rkPace').value=b.dataset.pace;pace();}));
 
- // ---------- ⑤ 戦略17分野 ----------
+ // ---------- ⑥ 戦略17分野 ----------
  const all=firmsDB.concat(firmsBranch),FD=strategy17.map((s,i)=>{const fs=all.filter(f=>f.f===i);return {i,s,n:fs.length,e:fs.reduce((a,b)=>a+b.e,0),top:fs.slice().sort((a,b)=>b.e-a.e).slice(0,5)};}).filter(d=>d.n>0);
  let fsel=FD.slice().sort((a,b)=>b.e*b.s.ratio-a.e*a.s.ratio)[0].i; const sc=$('rkSc');
  function drawSc(){const W=sc.clientWidth,H=sc.clientHeight;if(!W||!H)return;const pl=52,pr=16,pt=34,pb=38,mxE=Math.max(...FD.map(d=>d.e)),X=r=>pl+(Math.min(7,r)/7)*(W-pl-pr),Y=e=>H-pb-Math.sqrt(e/mxE)*(H-pt-pb);
@@ -5068,7 +5178,7 @@ document.querySelector('#uniInOutTable tbody').innerHTML=uni.map(u=>{
   $('rkDet').querySelector('[data-go]').addEventListener('click',()=>goTab('firm'));}
  new ResizeObserver(()=>drawSc()).observe(sc);
 
- drawDiv();drawNat();drawTl();drawFlow();drawRoute();drawChk();drawSup();pace();drawDet();
+ drawDiv();drawDem();drawNat();drawTl();drawFlow();drawRoute();drawChk();drawSup();pace();drawDet();
  window.OLV=Object.assign(window.OLV||{},{resk:{short,surp,jimu:-G('事務').gap,redraw:()=>{drawDiv();drawNat();$('rkKpi').querySelectorAll('[data-cu]').forEach(e=>cu(e,+e.dataset.cu,800,v=>e.dataset.f?v.toFixed(+e.dataset.f):fmt(v)));}}});
 })();
 
@@ -5139,9 +5249,11 @@ document.querySelector('#uniInOutTable tbody').innerHTML=uni.map(u=>{
   $('svT').querySelectorAll('tr.cl').forEach(t=>t.addEventListener('click',()=>{su=su===t.dataset.u?'all':t.dataset.u;sf='all';sync();}));}
  const PF=[['東京都',.34],['大阪府',.20],['広島県',.12],['兵庫県',.08],['愛知県',.05],['香川県',.04],['福岡県',.03],['京都府',.03],['そのほか',.11]];
  function pref(){const B=sum(sel().filter(r=>r.d===1));$('svPf').innerHTML=PF.map(p=>`<div class="srow" style="grid-template-columns:90px minmax(0,1fr) 110px"><span>${p[0]}</span><div class="strack"><div class="sfill" style="width:${p[1]/.34*100}%;background:#ff6b6f"></div></div><span class="sval">${fmt(B*p[1])}人・${(p[1]*100).toFixed(0)}%</span></div>`).join('')+`<div class="hint" style="margin:8px 0 0">県外本社の企業に就職した<b>${fmt(B)}人</b>の内訳（${su==='all'?'全校':su}）。割合は全校共通の仮の値です。</div>`;}
- function occ(){const a=F.filter(r=>r.d===0),sch=OCC.map((_,k)=>sum(a.filter(r=>r.k===k))),mxS=Math.max(...sch),mxC=Math.max(...CO.occ.map(x=>Math.max(x[0],x[1])));
-  $('svOc').innerHTML=`<div class="ocr hd"><span>職種</span><span>学校：県内本社企業への就職者</span><span>企業：新卒採用（点線＝予定、塗り＝実績）</span><span style="text-align:right">未充足</span></div>`+OCC.map((n,k)=>{const p=CO.occ[k][0],r=CO.occ[k][1],u=Math.max(0,p-r),ws=sch[k]/mxS*78,wr=r/mxC*78,wp=p/mxC*78;
-   return `<div class="ocr"><span>${n}</span><span class="ocb"><i style="width:${ws}%;background:#33c88b"></i><em style="left:calc(${ws}% + 6px)">${fmt(sch[k])}人</em></span><span class="ocb"><i style="width:${wr}%;background:#3ea6ff"></i><u style="width:${wp}%"></u><em style="left:calc(${Math.max(wr,wp)}% + 6px)">${fmt(r)}／${fmt(p)}人</em></span><span style="text-align:right;font-weight:700;color:${u?'var(--short)':'var(--ok)'}">${u?fmt(u)+'人（'+(r/p*100).toFixed(0)+'%）':'充足'}</span></div>`;}).join('');}
+ function occ(){const A=F.filter(r=>r.d===0),B=F.filter(r=>r.d===1),inn=OCC.map((_,k)=>sum(A.filter(r=>r.k===k))),out=OCC.map((_,k)=>sum(B.filter(r=>r.k===k))),mxS=Math.max(...inn.map((v,k)=>v+out[k])),mxC=Math.max(...CO.occ.map(x=>Math.max(x[0],x[1])));
+  const un=k=>Math.max(0,CO.occ[k][0]-CO.occ[k][1]),ty=k=>un(k)===0?0:out[k]>=un(k)?1:2,TY=[['充足','#33c88b','採用は予定どおりです。','いまの採用を続けながら、定着を見ます。'],['出会いの問題','#ffb020','その職種に就く卒業生はいるのに、未充足より多い人数が県外本社へ出ています。','実習・連携科目、採用の時期や条件の見直し、県外出身の学生との接点づくり。'],['育てる問題','#b48cff','県内の大学・短大からその職種に就く人が、未充足に対してもともと少ない職種です。','科目・定員の見直し、大学間の分担、社会人のリスキリング。高校・専門学校からの採用が中心の職種は、そちらとの連携。']];
+  $('svOc').innerHTML=`<div class="ocr oc5 hd"><span>職種</span><span>学校：その職種で企業に就職した人</span><span>企業：新卒採用（実績／予定）</span><span style="text-align:right">未充足</span><span>読み取り</span></div>`+OCC.map((n,k)=>{const p=CO.occ[k][0],r=CO.occ[k][1],u=un(k),sc=innerWidth<760?46:70,wi=inn[k]/mxS*sc,wo=out[k]/mxS*sc,wr=r/mxC*(sc+2),wp=p/mxC*(sc+2),t=TY[ty(k)];
+   return `<div class="ocr oc5"><span>${n}</span><span class="ocb"><i style="width:${wi}%;background:#33c88b"></i><i style="left:calc(${wi}% + 2px);width:${wo}%;background:#ff6b6f"></i><em style="left:calc(${wi+wo}% + 8px)">県内${fmt(inn[k])}／県外${fmt(out[k])}</em></span><span class="ocb"><i style="width:${wr}%;background:#3ea6ff"></i><u style="width:${wp}%"></u><em style="left:calc(${Math.max(wr,wp)}% + 6px)">${fmt(r)}／${fmt(p)}</em></span><span style="text-align:right;font-weight:700;color:${u?'var(--short)':'var(--ok)'}">${u?fmt(u)+'人':'なし'}</span><span><span class="ptag" style="--c:${t[1]};margin:0">${t[0]}</span></span></div>`;}).join('');
+  $('svOcT').innerHTML=[1,2,0].map(i=>{const t=TY[i],l=OCC.filter((_,k)=>ty(k)===i);return `<div style="--c:${t[1]}"><b>${t[0]}<span style="font-weight:400;color:var(--muted);font-size:12px">　${l.length}職種</span></b><small>${t[2]}</small><div class="rkchips">${l.map(x=>`<span class="rkchip">${x}</span>`).join('')||'<span class="rkchip">該当なし</span>'}</div><small><b style="display:inline;font-size:12px">打ち手の方向：</b>${t[3]}</small></div>`;}).join('');}
  function comp(){const blk=(t,c,rows,u)=>`<div style="--c:${c}"><b>${t}</b>${rows.map(r=>`<div class="srow" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 44px;margin:6px 0"><span style="font-size:12px">${r[0]}</span><div class="strack"><div class="sfill" style="width:${r[1]}%;background:${c}"></div></div><span class="sval">${r[1]}%</span></div>`).join('')}<small style="color:var(--muted)">${u}</small></div>`;
   $('svCo').innerHTML=blk('規模別の充足率（実績 ÷ 予定）','#3ea6ff',CO.size,'小さい企業ほど予定に届かない、という形が出るかを確かめます。')+blk('新卒に求める技能（複数回答）','#33c88b',CO.skill,'大学の授業・実習の見直しと、社会人向け講座の題材になります。')+blk('育成の課題（複数回答）','#ffb020',CO.issue,'「教える人」「時間」が上位なら、共同の講座や業界団体の訓練が効きます。');}
  function qual(){const tot=F.length?sum(F):0,un=sum(F.filter(r=>r.d===4));
@@ -5160,7 +5272,7 @@ document.querySelector('#uniInOutTable tbody').innerHTML=uni.map(u=>{
  document.querySelectorAll('#tab-svy [data-sup]').forEach(b=>b.addEventListener('click',()=>{sup=b.dataset.sup==='1';document.querySelectorAll('#tab-svy [data-sup]').forEach(x=>x.classList.toggle('active',x===b));cross();}));
  document.querySelectorAll('#tab-svy [data-go]').forEach(b=>b.addEventListener('click',()=>goTab(b.dataset.go)));
  kpi();def();sync();occ();comp();qual();
- window.OLV=Object.assign(window.OLV||{},{svy:{inHQ:sum(F.filter(r=>r.d===0)),unmet,emp:REAL.emp}});
+ window.OLV=Object.assign(window.OLV||{},{svy:{inHQ:sum(F.filter(r=>r.d===0)),outHQ:sum(F.filter(r=>r.d===1)),unmet,emp:REAL.emp}});
 })();
 
 // ========== ホーム：動く数字 ==========
@@ -5173,6 +5285,7 @@ document.querySelector('#uniInOutTable tbody').innerHTML=uni.map(u=>{
  $('hmSeeT').innerHTML=`余りは不足の<b style="color:var(--text)">${(R.surp/R.short*100).toFixed(0)}%</b>にあたります。採用だけでなく、余っている仕事から足りない仕事へ人を移す余地があります（ハローワークの求人・求職。職業の大きな区分で集計）。`;
  $('hmResk').innerHTML=fmt(R.jimu)+'人 の余り';
  $('hmReskBars').innerHTML=[['事務の余り',R.jimu,'#4f9dff'],['専門・技術の不足',3911,'#ff6b6f'],['サービスの不足',4375,'#ff6b6f']].map(x=>row(x[0],x[1],4527,x[2],fmt(x[1])+'人')).join('');
+ const SV=(window.OLV||{}).svy;if(SV){$('hmSvy').innerHTML=fmt(SV.emp)+'人 の行き先';$('hmSvyBars').innerHTML=[['県内本社へ（架空）',SV.inHQ,'#33c88b'],['県外本社へ（架空）',SV.outHQ,'#ff6b6f'],['企業の未充足（架空）',SV.unmet,'#3ea6ff']].map(x=>row(x[0],x[1],Math.max(SV.inHQ,SV.outHQ,SV.unmet),x[2],fmt(x[1])+'人')).join('');}
  $('hmMuni').innerHTML='2.76人 → 2.01人';
  $('hmMuniBars').innerHTML=[['2025年',2.76,'#8fa3b5'],['2050年',2.01,'#ff6b6f']].map(x=>row(x[0],x[1],2.76,x[2],x[1].toFixed(2)+'人')).join('');
  window.OLVhome=()=>{P.forEach((p,i)=>OLVcu($('hmP'+i),p[1],900,v=>p[2]?v.toFixed(p[2]):fmt(v)));$('hmS1').style.flexGrow=0;$('hmS2').style.flexGrow=0;requestAnimationFrame(()=>requestAnimationFrame(()=>{$('hmS1').style.flexGrow=R.short;$('hmS2').style.flexGrow=R.surp;}));};
